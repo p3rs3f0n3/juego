@@ -172,6 +172,41 @@ seamless loop, 40 seconds, no vocals.
 
 ---
 
+## Resultados: ElevenLabs (28-11-2026)
+
+Primera versión de todas las piezas, generada con **ElevenLabs Music v2.5** (instrumental, 1 versión por pieza),
+usando los prompts de arriba tal cual. Originales en `musica/` (192 kbps); el juego usa las copias de `musica/web/`
+(96 kbps, `cd scripts && python preparar_musica.py`).
+Costo total: 5.025 créditos (15 créditos por segundo pedido). Flow en ElevenLabs: "Ticket Rush — música".
+
+| # | Pieza | Archivo | Duración real | ¿Gana? / quién |
+|---|---|---|---|---|
+| 1 | Menú (ascensor bossa nova) | `01-menu-ascensor.mp3` | 35 s | |
+| 2 | Intro · viñeta 1 despertador | `02a-intro-despertador.mp3` | 10 s | |
+| 2 | Intro · viñeta 2 bus | `02b-intro-bus.mp3` | 10 s | |
+| 2 | Intro · viñeta 3 cafecito | `02c-intro-cafecito.mp3` | 10 s | |
+| 2 | Intro · viñeta 4 se cayó internet | `02d-intro-se-cayo-internet.mp3` | 8 s | |
+| 3 | Nivel 1 · Practicante | `03-nivel1-practicante.mp3` | 40 s | |
+| 4 | Nivel 2 · Analista | `04-nivel2-analista.mp3` | 40 s | |
+| 5 | Nivel 3 · Jefe de TI | `05-nivel3-jefe-ti.mp3` | 40 s | |
+| 6 | ¡Apúrate! · nivel 1 (C mayor, 120) | `06a-apurate-nivel1.mp3` | 8 s | |
+| 6 | ¡Apúrate! · nivel 2 (D mayor, 135) | `06b-apurate-nivel2.mp3` | 8 s | |
+| 6 | ¡Apúrate! · nivel 3 (A menor, 150) | `06c-apurate-nivel3.mp3` | 8 s | |
+| 7 | El jefe te persigue (batería) | `07-jefe-persigue-bateria.mp3` | 8 s | |
+| 8 | Romántica (Dani distrae al jefe) | `08-romantica-dani.mp3` | 7 s | |
+| 9 | Fanfarria "DÍA 1" | `09-fanfarria-dia1.mp3` | 3 s | |
+| 10 | Ascenso "1 año después" | `10a-ascenso-1-anio.mp3` | **9 s** (pedido 5) | |
+| 10 | Ascenso "5 años después" | `10b-ascenso-5-anios.mp3` | **6 s** (pedido 5) | |
+| 11 | Fin del juego | `11-fin-del-juego.mp3` | 5 s | |
+| 12 | Nuevo récord | `12-nuevo-record.mp3` | **6 s** (pedido 5) | |
+| 13 | Nivel 1 · Halloween | `13-nivel1-halloween.mp3` | 40 s | |
+| 14 | Nivel 1 · Navidad | `14-nivel1-navidad.mp3` | 40 s | |
+
+Pendiente: revisar el empalme de los bucles (1, 3–7, 13, 14) y que los BPM de las capas 6–7 coincidan con su nivel.
+La capa de batería (7) solo existe en C mayor 120 BPM; faltarían las de los niveles 2 y 3 si se necesitan.
+
+---
+
 ## Cómo comparar resultados
 
 1. Generar 2–3 versiones de cada prompt y guardar las mejores con su número (`03-practicante-a.mp3`…).

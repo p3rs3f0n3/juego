@@ -956,6 +956,103 @@ kbd { display: inline-flex; justify-content: center; align-items: center; height
     muteBtn.setAttribute("aria-pressed", String(muted));
   });
 
+  /* ---------- música (MP3 aparte en musica/web/; prompts y créditos en musica/prompts-flow-music.md) ----------
+     Suena UNA pista a la vez y se cambia según lo que pasa (no se mezclan capas: así nunca se desfasan).
+     Solo mira el estado del juego: no cambia nada de la partida ni de la dificultad.
+     El botón SONIDO apaga también la música. Se pausa con la ayuda, el aviso de girar el celular o la pestaña oculta.
+     Sin los archivos (p. ej. abierto como archivo suelto) el juego sigue igual, en silencio. */
+  var MUS = {  // id: [archivo, ¿bucle?]
+    menu: ["01-menu-ascensor", true],
+    intro0: ["02a-intro-despertador"], intro1: ["02b-intro-bus"], intro2: ["02c-intro-cafecito"], intro3: ["02d-intro-se-cayo-internet"],
+    lvl0: [HALLOWEEN ? "13-nivel1-halloween" : NAVIDAD ? "14-nivel1-navidad" : "03-nivel1-practicante", true],
+    lvl1: ["04-nivel2-analista", true], lvl2: ["05-nivel3-jefe-ti", true],
+    hurry0: ["06a-apurate-nivel1", true], hurry1: ["06b-apurate-nivel2", true], hurry2: ["06c-apurate-nivel3", true],
+    chase: ["07-jefe-persigue-bateria", true], love: ["08-romantica-dani"],
+    dia: ["09-fanfarria-dia1"], anio1: ["10a-ascenso-1-anio"], anio5: ["10b-ascenso-5-anios"],
+    over: ["11-fin-del-juego"], record: ["12-nuevo-record"]
+  };
+  // orden de descarga: de a una, primero lo que suena antes
+  var MUS_ORDER = ["menu", "dia", "lvl0", "hurry0", "chase", "love", "over", "record", "anio1", "lvl1", "hurry1",
+    "anio5", "lvl2", "hurry2", "intro0", "intro1", "intro2", "intro3"];
+  var MUSIC_VOL = 0.25;
+  var mus = { buf: {}, busy: false, cur: null, src: null, gain: null, t0: 0, pos: {}, pend: null, pendT: 0, over: "over" };
+  function musPaused() { return helpDialog.open || rotateShown() || document.hidden; }
+  // El navegador solo deja sonar audio después de un toque o una tecla (en iPhone, reanudar tiene que pasar
+  // DENTRO del toque). Si el juego sigue en pausa, musicFrame lo vuelve a pausar en el cuadro siguiente.
+  function musUnlock() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+    if (ac.state === "suspended") ac.resume();
+  }
+  window.addEventListener("pointerdown", musUnlock, true);
+  window.addEventListener("keydown", musUnlock, true);
+  document.addEventListener("visibilitychange", function () { if (ac && document.hidden) ac.suspend(); });
+  // Algunas pistas traen silencio (o casi) al principio o al final: se salta para que el bucle empalme sin "hipo".
+  // Se mide en ventanas de 10 ms contra el volumen medio de la pista (un ruidito de fondo también cuenta como silencio).
+  function musTrim(b) {
+    var d = b.getChannelData(0), n = b.length, w = Math.max(1, Math.round(b.sampleRate * 0.01)), tot = 0, i;
+    for (i = 0; i < n; i += 64) tot += d[i] * d[i];
+    var lim = Math.sqrt(tot / Math.ceil(n / 64)) * 0.05;  // 5 % del volumen medio
+    function loud(k) { var s = 0; for (var j = k; j < k + w && j < n; j++) s += d[j] * d[j]; return Math.sqrt(s / w) > lim; }
+    var a = 0, z = n;
+    while (a < n - w && !loud(a)) a += w;
+    while (z > a + w && !loud(z - w)) z -= w;
+    return [a / b.sampleRate, z / b.sampleRate];
+  }
+  function musLoad(id) {
+    if (mus.busy || id in mus.buf || !MUS[id]) return;
+    if (!/^https?:$/.test(location.protocol)) { mus.buf[id] = null; return; }
+    mus.busy = true;
+    fetch("musica/web/" + MUS[id][0] + ".mp3")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (a) { return new Promise(function (ok, ko) { ac.decodeAudioData(a, ok, ko); }); })  // Safari viejo: sin promesa
+      .then(function (b) { mus.buf[id] = { b: b, cut: musTrim(b) }; })
+      .catch(function () { mus.buf[id] = null; })
+      .then(function () { mus.busy = false; });
+  }
+  function musSwitch(id) {
+    var t = ac.currentTime;
+    if (mus.src) {
+      if (MUS[mus.cur][1]) mus.pos[mus.cur] = t - mus.t0;  // los bucles siguen donde iban al volver
+      try { mus.gain.gain.setTargetAtTime(0, t, 0.08); mus.src.stop(t + 0.5); } catch (e) {}
+    }
+    mus.src = null; mus.cur = id;
+    var m = id && mus.buf[id]; if (!m) return;
+    var s = ac.createBufferSource(), g = ac.createGain(), loop = !!MUS[id][1], off = m.cut[0];
+    s.buffer = m.b;
+    if (loop) {
+      s.loop = true; s.loopStart = m.cut[0]; s.loopEnd = m.cut[1];
+      off += (mus.pos[id] || 0) % (m.cut[1] - m.cut[0]);
+    }
+    g.gain.value = 0; g.gain.setTargetAtTime(MUSIC_VOL, t, 0.08);
+    s.connect(g); g.connect(ac.destination); s.start(0, off);
+    mus.t0 = t - (off - m.cut[0]); mus.src = s; mus.gain = g;
+  }
+  function musWant() {
+    if (!introEl.hidden) return "intro" + introI;
+    if (state === "over") return mus.over;
+    if (state !== "play") return "menu";
+    if (cut) return cut.title.indexOf("DÍA") === 0 ? "dia" : rank >= 2 ? "anio5" : "anio1";
+    if (B.state === "love") return "love";
+    if (B.state === "chase") return "chase";
+    for (var i = 0; i < tickets.length; i++) if (tickets[i].t / tickets[i].total <= 0.25) return "hurry" + rank;  // barra roja
+    return "lvl" + rank;
+  }
+  var MUS_BED = /^(lvl|hurry|chase)/;
+  function musicFrame() {
+    if (!ac) return;
+    if (musPaused()) { if (ac.state === "running") ac.suspend(); return; }
+    if (ac.state === "suspended") ac.resume();
+    var want = muted ? null : musWant();
+    if (want) musLoad(want);
+    for (var i = 0; i < MUS_ORDER.length && !mus.busy; i++) musLoad(MUS_ORDER[i]);
+    if (want === mus.cur) { mus.pend = null; return; }
+    // entre pistas de juego, esperar un instante para no saltar de una a otra a cada rato
+    if (want !== mus.pend) { mus.pend = want; mus.pendT = now(); }
+    if (MUS_BED.test(want || "") && MUS_BED.test(mus.cur || "") && now() - mus.pendT < 0.6) return;
+    if (want && !(want in mus.buf)) return;  // todavía bajando: sigue lo que sonaba
+    musSwitch(want);
+  }
+
   /* ---------- mundo ---------- */
   var solids = [], stations = [];
   function addStation(o) { solids.push(o); stations.push(o); return o; }
@@ -1222,6 +1319,7 @@ kbd { display: inline-flex; justify-content: center; align-items: center; height
   }
   function gameOver(why) {
     state = "over";
+    mus.over = score > best && best > 0 ? "record" : "over";
     try { if (score > best) { best = score; localStorage.setItem("ticketrush-best", String(best)); } } catch (e) {}
     document.getElementById("overWhy").textContent = why;
     document.getElementById("overStats").textContent = "Rango: " + RANKS[rank].name + " · Tickets: " + done + " · Puntos: " + score + " · Mejor: " + Math.max(best, score) + (spent ? " · Gastaste " + spent + " en la tienda" : "");
@@ -2108,6 +2206,7 @@ kbd { display: inline-flex; justify-content: center; align-items: center; height
     if (cut && now() - cut.start >= cut.dur) endCut();
     if (state === "play" && !helpDialog.open && !rotateShown() && !cut && shopEl.hidden) update(dt);
     render();
+    musicFrame();
     requestAnimationFrame(frame);
   }
 

@@ -66,14 +66,22 @@ Orden sugerido: frases + días → intro cómic → señora del aseo → comodin
 
 ## 5. Música y sonido 🎵 *(Alex, con su Claude — 23 oct 2026)*
 
-Música 8 bits estilo NES, generada con Web Audio en el mismo HTML (2 canales de onda cuadrada, triangular de bajo, ruido de batería), melodías **originales**. Alex trabaja en su rama y abre PR (pendiente: que cree su cuenta de GitHub y agregarlo como colaborador).
+Idea original: música 8 bits estilo NES, generada con Web Audio en el mismo HTML (2 canales de onda cuadrada, triangular de bajo, ruido de batería), melodías **originales**. Alex trabaja en su rama y abre PR (pendiente: que cree su cuenta de GitHub y agregarlo como colaborador).
 
-- [ ] **Música del nivel 1** (alegre, bucle de 30–45 s) con **variaciones** para Analista (más rápida, segunda voz) y Jefe de TI (tono menor, más intensa).
-- [ ] **Botón MÚSICA: SI/NO** aparte del de sonido, recordado en el navegador. Arranca con el primer toque; se pausa con la ayuda, el aviso de girar el celular o la pestaña oculta.
-- [ ] **Fanfarrias**: "DÍA 1" (~3 s), ascenso "1 año / 5 años después" (4–5 s, lo que dura el cartel), fin del juego (3–7 s), nuevo récord / empleado de la semana (~5 s).
-- [ ] **Intro cómic**: una pista por viñeta (despertador, bus apurado, cafecito en calma, golpe tenso al final).
-- [ ] **Menú**: música de ascensor en 8 bits (bossa nova cursi).
-- [ ] **Música que reacciona**: se acelera cuando un ticket está por vencerse ("¡apúrate!" a lo Mario), capa de batería cuando el jefe persigue, versión romántica cuando Dani lo distrae, versión tenebrosa en Halloween.
+**28 nov 2026 — decisión de Nelly:** mientras Alex no aparezca, la música final son los MP3 de ElevenLabs (`musica/`, prompts en
+`musica/prompts-flow-music.md`). Se comprimen a 96 kbps con `cd scripts && python preparar_musica.py` (necesita ffmpeg) y el juego
+carga `musica/web/` aparte (no van dentro del HTML). Suena **una pista a la vez** y se cambia según lo que pasa (no se mezclan capas,
+así no se desfasan); los bucles siguen donde iban al volver. Si Alex hace la versión sintetizada, se reemplaza.
+Publicada en ticketrush.online el 28 nov 2026 (`musica/web/` va en `/var/www/juego/musica/web/`).
+
+- [x] **Música del nivel 1** con **variaciones** para Analista y Jefe de TI (03/04/05).
+- [x] ~~Botón MÚSICA: SI/NO aparte~~ → decidido: **el mismo botón SONIDO** apaga la música ("nada de botones extra"). Arranca con el primer toque; se pausa con la ayuda, el aviso de girar el celular o la pestaña oculta.
+- [x] **Fanfarrias**: "DÍA 1" (09), ascenso "1 año / 5 años después" (10a/10b), fin del juego (11), nuevo récord personal (12).
+- [x] **Intro cómic**: una pista por viñeta (02a–02d).
+- [x] **Menú**: música de ascensor (01).
+- [x] **Música que reacciona**: "¡apúrate!" cuando un ticket tiene la barra en rojo (06a/b/c según el rango), batería cuando el jefe persigue (07), romántica cuando Dani lo distrae (08). En temporada, el nivel 1 usa la versión Halloween (13) o Navidad (14).
+- [ ] **Escuchar todo con audífonos** y anotar en la tabla de `prompts-flow-music.md` qué pista se queda. Ojo con el empalme del menú (01) y de "¡apúrate!" nivel 2 (06b), que traían un final apagado.
+- [ ] Confirmar que el plan de ElevenLabs permite usar la música en un sitio público.
 - **Ojo:** la música no cambia la dificultad (no tocar `CURVE`, tiempos ni velocidades). Revisar el PR antes del merge.
 
 ## Decisiones pendientes
