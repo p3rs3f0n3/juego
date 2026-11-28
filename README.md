@@ -77,6 +77,8 @@ Sin frameworks ni dependencias en el navegador: un solo archivo HTML con un `<ca
                                    └──────────────────────────────────────┘
 ```
 
+**Diagrama interactivo completo:** [`docs/arquitectura.html`](docs/arquitectura.html) muestra todo el recorrido, desde los scripts de sprites y el build hasta Caddy, `juego-stats` y la página de mudanza. Cada caja enlaza al código que la respalda. GitHub no muestra el HTML: descárgalo y ábrelo en el navegador (funciona sin internet). Se hizo con [Archify](https://github.com/tt-a1i/archify) a partir de `docs/arquitectura.architecture.json`: si cambia la arquitectura, edita ese JSON y vuelve a generarlo.
+
 ### El juego (`src/game_template.html`)
 
 Todo el juego está en este archivo. Las partes principales, en orden:

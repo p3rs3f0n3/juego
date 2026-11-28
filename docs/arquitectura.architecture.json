@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Ticket Rush · arquitectura: del build al juego en vivo",
+    "output": "arquitectura.html",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/p3rs3f0n3/juego.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "fa09dea5d588736c406356756b7f09330d3bbaf6"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "sprite-scripts", "type": "backend", "label": "Scripts de sprites", "sublabel": "Python + Pillow",
+      "explanation": "preparar_chibi.py, crear_provisionales.py y crear_oficina_rangos.py generan los PNG de personajes y oficinas. Se corren a mano, en ese orden.",
+      "sources": [
+        { "path": "scripts/preparar_chibi.py", "line": 1, "end_line": 182 },
+        { "path": "scripts/crear_provisionales.py", "line": 1, "end_line": 156 },
+        { "path": "CLAUDE.md", "line": 34, "end_line": 35, "label": "orden de ejecución" }
+      ]
+    },
+    {
+      "id": "sprite-assets", "type": "database", "label": "Sprites PNG + config", "sublabel": "sprites/ · sprites.config.json",
+      "sources": [
+        { "path": "src/sprites.config.json", "line": 1, "end_line": 5 },
+        { "path": "scripts/construir_juego.py", "line": 18, "end_line": 21, "label": "lee y valida la config" }
+      ]
+    },
+    {
+      "id": "template", "type": "frontend", "label": "game_template.html", "sublabel": "fuente del juego (se edita acá)",
+      "explanation": "Toda la lógica del juego: canvas, loop con requestAnimationFrame, curva de dificultad CURVE, rangos y tabla. Tiene marcadores __SPRITE_*__ que reemplaza el build.",
+      "sources": [
+        { "path": "src/game_template.html", "line": 437, "end_line": 471, "label": "marcadores de sprites" },
+        { "path": "src/game_template.html", "line": 923, "end_line": 923, "label": "CURVE (dificultad aprobada)" }
+      ]
+    },
+    {
+      "id": "builder", "type": "backend", "label": "construir_juego.py", "sublabel": "incrusta todo en base64",
+      "explanation": "Lee la plantilla, valida sprites.config.json, mete los JS de runtime y cada PNG como data URI, y escribe ticket_rush.html de forma atómica (.tmp + replace).",
+      "sources": [ { "path": "scripts/construir_juego.py", "line": 15, "end_line": 44 } ]
+    },
+    {
+      "id": "bundle", "type": "frontend", "label": "ticket_rush.html", "sublabel": "un solo archivo generado",
+      "tag": "no editar",
+      "sources": [ { "path": "scripts/construir_juego.py", "line": 41, "end_line": 43 } ]
+    },
+    {
+      "id": "player", "type": "external", "label": "Jugadora", "sublabel": "celular o PC"
+    },
+    {
+      "id": "game", "type": "frontend", "label": "Juego en el navegador", "sublabel": "canvas · localStorage",
+      "explanation": "Guarda en localStorage un id anónimo, el apodo y el récord. Manda visit/start/end con sendBeacon y pide la tabla de líderes. Abierto como archivo local no manda nada.",
+      "sources": [
+        { "path": "src/game_template.html", "line": 709, "end_line": 730, "label": "estadísticas anónimas" },
+        { "path": "src/game_template.html", "line": 1908, "end_line": 1914, "label": "tabla de líderes" }
+      ]
+    },
+    {
+      "id": "caddy", "type": "cloud", "label": "Caddy", "sublabel": "ticketrush.online · HTTPS",
+      "explanation": "Sirve el juego estático, manda /api/* al servicio de estadísticas y protege /stats con usuario y clave. www redirige.",
+      "sources": [ { "path": "CLAUDE.md", "line": 52, "end_line": 55, "label": "rutas de Caddy" } ]
+    },
+    {
+      "id": "webroot", "type": "database", "label": "/var/www/juego", "sublabel": "index.html + intro/",
+      "sources": [ { "path": "CLAUDE.md", "line": 47, "end_line": 48, "label": "publicar el juego" } ]
+    },
+    {
+      "id": "stats", "type": "backend", "label": "juego-stats", "sublabel": "Python stdlib · 127.0.0.1:8095",
+      "explanation": "Servicio systemd con ThreadingHTTPServer. Solo escucha en localhost, así que se llega por Caddy. Rutas: /api/visit, start, end, name, merge, board y /stats.",
+      "sources": [
+        { "path": "stats/stats_server.py", "line": 226, "end_line": 299, "label": "rutas POST y GET" },
+        { "path": "stats/stats_server.py", "line": 488, "end_line": 489, "label": "bind 127.0.0.1" },
+        { "path": "stats/juego-stats.service", "line": 1, "end_line": 19 }
+      ]
+    },
+    {
+      "id": "db", "type": "database", "label": "stats.db", "sublabel": "SQLite · visitas, partidas, apodos",
+      "sources": [ { "path": "stats/stats_server.py", "line": 40, "end_line": 67, "label": "esquema y migración" } ]
+    },
+    {
+      "id": "admin", "type": "external", "label": "Admin", "sublabel": "panel /stats"
+    },
+    {
+      "id": "old-domain", "type": "frontend", "label": "Página de mudanza", "sublabel": "dominio viejo sslip.io",
+      "explanation": "Lee lo que el navegador guardó en el dominio viejo y lo lleva a ticketrush.online en el # (que no viaja a ningún servidor). Allá el juego adopta el id y pide /api/merge.",
+      "sources": [
+        { "path": "stats/mudanza.html", "line": 1, "end_line": 17 },
+        { "path": "src/game_template.html", "line": 533, "end_line": 550, "label": "adopta el id" }
+      ]
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "PC de desarrollo · build", "wraps": ["sprite-scripts", "sprite-assets", "template", "builder", "bundle"] },
+    { "kind": "region", "label": "VPS Contabo", "wraps": ["caddy", "webroot", "stats", "db", "old-domain"] },
+    { "kind": "security-group", "label": "solo localhost", "wraps": ["stats", "db"] }
+  ],
+  "connections": [
+    { "id": "gen-sprites", "from": "sprite-scripts", "to": "sprite-assets", "label": "genera PNG" },
+    { "id": "read-assets", "from": "sprite-assets", "to": "builder", "label": "valida + base64" },
+    { "id": "read-template", "from": "template", "to": "builder", "label": "plantilla" },
+    { "id": "write-bundle", "from": "builder", "to": "bundle", "label": "escribe" },
+    { "id": "deploy", "from": "bundle", "to": "webroot", "label": "scp + install", "variant": "dashed" },
+    { "id": "plays", "from": "player", "to": "game", "label": "juega", "variant": "emphasis" },
+    { "id": "game-http", "from": "game", "to": "caddy", "label": "GET / · POST /api/*", "variant": "emphasis" },
+    { "id": "serve-static", "from": "caddy", "to": "webroot", "label": "sirve archivos" },
+    { "id": "proxy-api", "from": "caddy", "to": "stats", "label": "proxy /api/*" },
+    { "id": "sql", "from": "stats", "to": "db", "label": "SQL" },
+    { "id": "admin-auth", "from": "admin", "to": "caddy", "label": "/stats con clave", "variant": "security" },
+    { "id": "move", "from": "old-domain", "to": "game", "label": "redirige con #desde", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Build", "items": ["Se edita game_template.html, nunca ticket_rush.html", "El build deja un HTML autocontenido: sprites en base64"] },
+    { "dot": "emerald", "title": "En vivo", "items": ["Caddy es la única puerta: juego, /api/* y /stats", "juego-stats solo escucha en 127.0.0.1:8095"] },
+    { "dot": "rose", "title": "Privacidad", "items": ["Id anónimo por navegador, sin IPs", "/stats protegido con basic_auth en Caddy"] }
+  ]
+}
