@@ -53,7 +53,12 @@ La primera vez que alguien entra ve una **intro tipo cómic** de 4 viñetas (la 
 
 ### Música
 
-La música son MP3 generados con **Eleven Music (ElevenLabs)**, en `musica/web/` (prompts en `musica/prompts-flow-music.md`). La cuenta está en el plan gratis: solo uso no comercial y con crédito a "Eleven Music", que aparece al pie de la Guía del turno (AYUDA). Si el juego llega a tener donaciones (Ko-fi), hay que pasar a un plan de pago.
+La música es **original y del juego**: 20 piezas escritas nota por nota en `src/chip-music.js`, que también trae una pequeña consola de 8 bits (2 canales de pulso, triángulo de bajo y ruido de batería, como las consolas clásicas). El navegador la toca en vivo: no hay archivos de audio, pesa unos 30 KB y no depende de licencias de nadie, así que sirve también si el juego tiene donaciones.
+
+- **Piezas:** menú (bossa de ascensor), 4 de la intro, un tema por rango (Do mayor 120 · Re mayor 135 · La menor 150), "¡apúrate!" por rango, persecución del jefe, Dani enamorada, fanfarrias (Día 1, ascensos, fin, récord) y el nivel 1 en versión Halloween y Navidad (con cumbia).
+- **Cómo se escribe:** `"c5/8 e5/8 g5/4"` = Do5 corchea, Mi5 corchea, Sol5 negra (`r` es silencio, `#` sostenido, `.` puntillo). Cada compás va separado por `|` y debe sumar 4 tiempos; si no, el juego avisa al cargar.
+- **Qué suena cuándo:** `musWant()` en `src/game_template.html`. Suena una pieza a la vez; los bucles siguen donde iban al volver.
+- **Prueba:** `node tests/musica.cjs`. Los prompts de IA de antes quedan en `musica/prompts-flow-music.md` como referencia de ambiente.
 
 ### Competencia
 

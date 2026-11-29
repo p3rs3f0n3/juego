@@ -21,6 +21,7 @@ variants = list(config["assets"].values()) + [a[s] for a in config["assets"].val
 files = {a["file"]: uri(str(ROOT / a["file"])) for a in variants}
 html = html.replace("__SPRITE_SEASONAL__", (ROOT / "src/sprite-seasonal.js").read_text(encoding="utf-8"))
 html = html.replace("__SPRITE_RUNTIME__", (ROOT / "src/sprite-runtime.js").read_text(encoding="utf-8"))
+html = html.replace("__CHIP_MUSIC__", (ROOT / "src/chip-music.js").read_text(encoding="utf-8"))  # música propia (consola 8 bits)
 html = html.replace("__SPRITE_CONFIG__", json.dumps(config, ensure_ascii=True).replace("<", "\\u003c"))
 html = html.replace("__SPRITE_FILES__", json.dumps(files))
 html = html.replace("__OFFICE__", uri("../sprites/oficina.png"))

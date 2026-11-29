@@ -35,7 +35,8 @@ proyecto para poder seguirlo desde cualquier PC. Detalles técnicos en `README.m
   se genera con `cd scripts && python construir_juego.py`.
 - Sprites con Pillow, en este orden: `python preparar_chibi.py` → `python crear_provisionales.py` →
   `python crear_oficina_rangos.py` (este solo si cambian los muebles).
-- Pruebas: `node tests/sprite-runtime.cjs`, `node tests/design-motion.cjs`, `node tests/octubre.cjs`, `node tests/navidad.cjs`.
+- Pruebas: `node tests/sprite-runtime.cjs`, `node tests/design-motion.cjs`, `node tests/octubre.cjs`, `node tests/navidad.cjs`, `node tests/musica.cjs`.
+- Música: original, en `src/chip-music.js` (partituras + consola de 8 bits). Cada compás suma 4 tiempos; no usar melodías de otros juegos.
 - Sprite Studio de Manuel (solo local, no se publica): `python scripts/servidor_diseno.py` →
   http://127.0.0.1:8766/tools/sprites/ (ajusta recortes y animaciones, no colores).
 - Para probar con la tabla: `STATS_STATIC=. STATS_DB=<base de prueba> python stats/stats_server.py`
@@ -47,8 +48,7 @@ proyecto para poder seguirlo desde cualquier PC. Detalles técnicos en `README.m
 - Usuario `nelly`, con `sudo -n`. La llave SSH **no está en el repo**: cada PC usa su propia llave autorizada.
   El firewall limita intentos seguidos: si falla, esperar ~20 s y reintentar.
 - Juego: `scp ticket_rush.html` a `/tmp` y `sudo -n install -m 644 /tmp/ticket_rush.html /var/www/juego/index.html`.
-  Si cambia `intro/`, copiarla a `/var/www/juego/intro/`. Si cambia la música, `cd scripts && python preparar_musica.py`
-  y copiar `musica/web/*.mp3` a `/var/www/juego/musica/web/` (con `sudo -n install -m 644`).
+  Si cambia `intro/`, copiarla a `/var/www/juego/intro/`. La música va dentro del HTML (`src/chip-music.js`): no hay archivos que copiar.
 - Estadísticas: servicio `juego-stats` (Python + SQLite) en `/home/nelly/juego-stats/`, 127.0.0.1:8095.
   **Respaldar `stats.db` antes** (`sqlite3` `.backup` desde Python) y luego `sudo -n systemctl restart juego-stats`.
   Nueva temporada: `curl -X POST -d "" http://127.0.0.1:8095/stats/season` (en la VPS, después del respaldo).

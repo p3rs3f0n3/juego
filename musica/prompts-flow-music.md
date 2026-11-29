@@ -174,6 +174,10 @@ seamless loop, 40 seconds, no vocals.
 
 ## Resultados: ElevenLabs (28-11-2026)
 
+> **Histórico.** El 29-11-2026 estos MP3 se borraron del repo: el plan gratis de ElevenLabs no permite uso comercial
+> (y con Ko-fi el juego lo sería). La música del juego ahora es original, escrita en código en `src/chip-music.js`.
+> Los prompts de arriba siguen sirviendo como guía de ambiente, tonalidad y tempo.
+
 Primera versión de todas las piezas, generada con **ElevenLabs Music v2.5** (instrumental, 1 versión por pieza),
 usando los prompts de arriba tal cual. Originales en `musica/` (192 kbps); el juego usa las copias de `musica/web/`
 (96 kbps, `cd scripts && python preparar_musica.py`).

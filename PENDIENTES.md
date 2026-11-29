@@ -74,16 +74,20 @@ carga `musica/web/` aparte (no van dentro del HTML). Suena **una pista a la vez*
 así no se desfasan); los bucles siguen donde iban al volver. Si Alex hace la versión sintetizada, se reemplaza.
 Publicada en ticketrush.online el 28 nov 2026 (`musica/web/` va en `/var/www/juego/musica/web/`).
 
+**29 nov 2026 — música propia:** el plan gratis de ElevenLabs (y el de Google Flow Music) no permite uso comercial, y con Ko-fi el juego
+lo sería. Por eso la música pasó a ser **original, escrita en código** (`src/chip-music.js`): la idea de Alex hecha realidad, con las
+mismas 20 piezas y los mismos momentos. Sin archivos, sin licencias, ~30 KB. Los MP3 de ElevenLabs ya no se usan.
+
 - [x] **Música del nivel 1** con **variaciones** para Analista y Jefe de TI (03/04/05).
 - [x] ~~Botón MÚSICA: SI/NO aparte~~ → decidido: **el mismo botón SONIDO** apaga la música ("nada de botones extra"). Arranca con el primer toque; se pausa con la ayuda, el aviso de girar el celular o la pestaña oculta.
 - [x] **Fanfarrias**: "DÍA 1" (09), ascenso "1 año / 5 años después" (10a/10b), fin del juego (11), nuevo récord personal (12).
 - [x] **Intro cómic**: una pista por viñeta (02a–02d).
 - [x] **Menú**: música de ascensor (01).
 - [x] **Música que reacciona**: "¡apúrate!" cuando un ticket tiene la barra en rojo (06a/b/c según el rango), batería cuando el jefe persigue (07), romántica cuando Dani lo distrae (08). En temporada, el nivel 1 usa la versión Halloween (13) o Navidad (14).
-- [ ] **Escuchar todo con audífonos** y anotar en la tabla de `prompts-flow-music.md` qué pista se queda. Ojo con el empalme del menú (01) y de "¡apúrate!" nivel 2 (06b), que traían un final apagado.
-- [x] Licencia de ElevenLabs revisada (29 nov 2026): la cuenta está en **plan gratis** → solo uso **no comercial** y hay que dar crédito a **"Eleven Music"**. Crédito agregado al pie de la Guía del turno (AYUDA).
-  - [ ] **Si vuelve el Ko-fi** (donaciones = uso comercial), pasar a un plan de pago de ElevenLabs antes.
-  - [ ] Leer la tabla oficial de derechos de Eleven Music: los términos excluyen los "Studio Games" y no se encontró la definición.
+- [ ] **Escuchar todo con audífonos** (la consola nueva) y anotar qué pieza ajustar: melodía, tempo o volumen se cambian en `src/chip-music.js`.
+- [x] Licencia de ElevenLabs revisada (29 nov 2026): plan gratis = solo uso no comercial. **Resuelto con música propia**: ya no depende de nadie y el Ko-fi puede volver.
+- [x] MP3 de ElevenLabs borrados del repo (29 nov 2026), con `scripts/preparar_musica.py`.
+  - [ ] Borrarlos también de la VPS al publicar: `sudo -n rm -r /var/www/juego/musica` (el juego ya no los pide).
 - **Ojo:** la música no cambia la dificultad (no tocar `CURVE`, tiempos ni velocidades). Revisar el PR antes del merge.
 
 ## Decisiones pendientes
