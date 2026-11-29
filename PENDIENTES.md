@@ -62,7 +62,7 @@ Orden sugerido: frases + días → intro cómic → señora del aseo → comodin
 - [x] **Temporadas**: Halloween en octubre (brujas, calabazas) y Navidad en diciembre (decoración, gorros). *(Jesús)*
   - [x] **Halloween** (23 oct 2026): se prende solo del 23 oct al 1 nov, adornos distintos en los 3 escenarios y disfraces (jefe vampiro, gerente diablo, Dani bruja). Probar con `?tema=halloween`.
   - [x] **Navidad** (24 nov 2026): se prende sola del 1 dic al 6 ene (Reyes). Luces de colores, nieve en las ventanas, medias, natilla con buñuelos y regalos en los escritorios, corona / arbolito / velitas según el rango. Disfraces: jefe Papá Noel, Gerente reno, Dani duende, chismosa gorro de lana, aseo moño, pasante gorro verde, jugadora ramita de acebo (`sprites/navidad/`, `node scripts/preparar_octubre.cjs navidad`). Probar con `?tema=navidad`. Prueba: `node tests/navidad.cjs`. Publicada en ticketrush.online el 28 nov 2026.
-- [ ] **Puertas con letreros chistosos** en la oficina (Il Palazzo, Condoricosas, cuarto de las escobas). *(Manuel)*
+- ~~**Puertas con letreros chistosos** en la oficina (Il Palazzo, Condoricosas, cuarto de las escobas). *(Manuel)*~~ → descartado (29 nov 2026): el juego es para cualquier persona en el mundo, así que la oficina se mantiene genérica, sin chistes locales.
 
 ## 5. Música y sonido 🎵 *(Alex, con su Claude — 23 oct 2026)*
 
@@ -81,7 +81,9 @@ Publicada en ticketrush.online el 28 nov 2026 (`musica/web/` va en `/var/www/jue
 - [x] **Menú**: música de ascensor (01).
 - [x] **Música que reacciona**: "¡apúrate!" cuando un ticket tiene la barra en rojo (06a/b/c según el rango), batería cuando el jefe persigue (07), romántica cuando Dani lo distrae (08). En temporada, el nivel 1 usa la versión Halloween (13) o Navidad (14).
 - [ ] **Escuchar todo con audífonos** y anotar en la tabla de `prompts-flow-music.md` qué pista se queda. Ojo con el empalme del menú (01) y de "¡apúrate!" nivel 2 (06b), que traían un final apagado.
-- [ ] Confirmar que el plan de ElevenLabs permite usar la música en un sitio público.
+- [x] Licencia de ElevenLabs revisada (29 nov 2026): la cuenta está en **plan gratis** → solo uso **no comercial** y hay que dar crédito a **"Eleven Music"**. Crédito agregado al pie de la Guía del turno (AYUDA).
+  - [ ] **Si vuelve el Ko-fi** (donaciones = uso comercial), pasar a un plan de pago de ElevenLabs antes.
+  - [ ] Leer la tabla oficial de derechos de Eleven Music: los términos excluyen los "Studio Games" y no se encontró la definición.
 - **Ojo:** la música no cambia la dificultad (no tocar `CURVE`, tiempos ni velocidades). Revisar el PR antes del merge.
 
 ## Decisiones pendientes
