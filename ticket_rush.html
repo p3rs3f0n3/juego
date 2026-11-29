@@ -292,7 +292,9 @@ kbd { display: inline-flex; justify-content: center; align-items: center; height
 .help-progress { width: 112px; height: 10px; border: 2px solid #e3c35c; padding: 1px; }
 .help-progress::before { content: ""; display: block; background: #fc1d64; height: 100%; width: 70%; }
 .help-footer { margin: 16px 0 0; text-align: center; color: var(--muted); font-size: 18px; }
-.help-credits { font-size: 15px; opacity: 0.85; }  /* crédito obligatorio del plan gratis de ElevenLabs */
+/* Crédito obligatorio del plan gratis de ElevenLabs: tan visible como el texto de alrededor (Music Terms 4.8a),
+   por eso hereda el tamaño y color de .help-footer. */
+.help-credits { color: var(--muted); }
 /* Intro tipo cómic: 4 viñetas dentro del recuadro del juego */
 .intro { position: absolute; inset: 0; z-index: 5; background: #0d0c14; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .intro img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -424,7 +426,7 @@ kbd { display: inline-flex; justify-content: center; align-items: center; height
   </div>
   <p class="help-footer">Evita al jefe y resuelve cada ticket antes de que venza el SLA.<br>La partida queda en pausa mientras consultas esta ayuda.<br>🎮 ¿Tienes control (Joy-Con, Xbox, PlayStation)? Conéctalo por Bluetooth y oprime un botón: cruceta para moverte, A para arreglar, + para empezar.</p>
   <p class="help-footer"><button class="chip" id="helpIntro" type="button">VER LA INTRO</button></p>
-  <p class="help-footer help-credits">🎵 Música: Eleven Music (ElevenLabs)</p>
+  <p class="help-footer help-credits">🎵 Música creada en colaboración con ElevenLabs (Eleven Music)</p>
 </dialog>
 
 <div class="rotate-overlay" id="rotateOverlay" role="dialog" aria-labelledby="rotateTitle">
