@@ -87,7 +87,7 @@ mismas 20 piezas y los mismos momentos. Sin archivos, sin licencias, ~30 KB. Los
 - [ ] **Escuchar todo con audífonos** (la consola nueva) y anotar qué pieza ajustar: melodía, tempo o volumen se cambian en `src/chip-music.js`.
 - [x] Licencia de ElevenLabs revisada (29 nov 2026): plan gratis = solo uso no comercial. **Resuelto con música propia**: ya no depende de nadie y el Ko-fi puede volver.
 - [x] MP3 de ElevenLabs borrados del repo (29 nov 2026), con `scripts/preparar_musica.py`.
-  - [ ] Borrarlos también de la VPS al publicar: `sudo -n rm -r /var/www/juego/musica` (el juego ya no los pide).
+  - [x] Borrados también de la VPS al publicar la música propia (29 nov 2026). Quedan en el historial de git (commit `7690afa`).
 - **Ojo:** la música no cambia la dificultad (no tocar `CURVE`, tiempos ni velocidades). Revisar el PR antes del merge.
 
 ## Decisiones pendientes

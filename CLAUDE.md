@@ -55,7 +55,8 @@ proyecto para poder seguirlo desde cualquier PC. Detalles técnicos en `README.m
 - Caddy (`/etc/caddy/Caddyfile`, respaldar antes de editar, `caddy validate` y `systemctl reload caddy`):
   `ticketrush.online` sirve juego, `/api/*` y `/stats` (con clave); `www` redirige; la dirección vieja
   `juego.66.94.101.47.sslip.io` muestra `stats/mudanza.html` (copiado en `/var/www/juego-mudanza/index.html`)
-  en `/` y redirige lo demás.
+  en `/` y redirige lo demás. La página del juego (`/` e `/index.html`) va con `Cache-Control: no-cache`, para que
+  cada publicación se vea al recargar (si no cambió, el navegador recibe un 304 y no la vuelve a bajar).
 - El dominio se compró en GoDaddy el 29 oct 2026 por un año (vence el 29 oct 2027).
 
 ## Equipo
